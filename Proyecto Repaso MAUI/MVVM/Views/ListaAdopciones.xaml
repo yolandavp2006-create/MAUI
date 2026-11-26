@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:Proyecto_Repaso_MAUI.Converters"
+             x:Class="Proyecto_Repaso_MAUI.MVVM.Views.ListaAdopciones"
+             Title="Página 1">
+    <ContentPage.Resources>
+        <conv:StringConverter x:Key="stringConverter"/>
+        <conv:BoolToColor x:Key="colorConverter"/>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <CollectionView ItemsSource="{Binding Perritos}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding PerritoSeleccionado}"
+                        SelectionChanged="CollectionView_SelectionChanged"
+                        Margin="16">
+            
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="12"/>
+            </CollectionView.ItemsLayout>
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1"
+                            Stroke="#333333"
+                            BackgroundColor="#242424"
+                            Padding="12">
+
+                        <Grid ColumnDefinitions="Auto, *"
+                              ColumnSpacing="15"
+                              VerticalOptions="Center">
+
+                            <Border Grid.Column="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    StrokeThickness="0"
+                                    HeightRequest="80"
+                                    WidthRequest="80">
+                                
+                                <Image Source="{Binding Imagen}"
+                                       Aspect="AspectFill" />
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center"
+                                                 Spacing="4">
+                                <Label Text="{Binding Nombre}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="White" />
+                                <Label Text="{Binding Raza}"
+                                       FontSize="14"
+                                       TextColor="#B0B0B0" />
+                                <Label Text="{Binding Adoptado, Converter={StaticResource stringConverter}}"
+                                       TextColor="{Binding Adoptado, Converter={StaticResource colorConverter}}"
+                                       FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                            
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </ScrollView>
+    
+</ContentPage>
