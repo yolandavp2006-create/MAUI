@@ -10,6 +10,7 @@ namespace Proyecto_Repaso_MAUI.MVVM.ViewModels {
     public class PerritoViewModel {
         public List<Perrito> Perritos { get; set; }
         public Perrito PerritoSeleccionado { get; set; }
+        public Command AdoptarCommand { get; }
 
         public PerritoViewModel() {
             Perritos = [
@@ -19,6 +20,10 @@ namespace Proyecto_Repaso_MAUI.MVVM.ViewModels {
                 new Perrito{Imagen="bordercollie.jpg", Nombre= "Manchitas", Raza="Border Collie", Adoptado= true},
                 new Perrito{Imagen="bodeguero.jpg", Nombre= "Patita", Raza="Bodeguero Andaluz", Adoptado= false},
                 ];
+            
+            AdoptarCommand = new Command(() => {
+                PerritoSeleccionado.Adoptado = true;
+            });
         }
     }
 }

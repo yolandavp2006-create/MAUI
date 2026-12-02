@@ -1,6 +1,53 @@
+# Resultados de compilación y cachés de .NET
 [Bb]in/
 [Oo]bj/
+bld/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+
+# Visual Studio / IDEs
 .vs/
 *.user
 *.suo
+*.userosscache
 *.sln.docstates
+*.userprefs
+.idea/
+.vscode/
+
+# NuGet (los paquetes se restauran desde el .csproj)
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+
+# Windows / WinUI / MSIX
+AppPackages/
+BundleArtifacts/
+*.appx
+*.msix
+*.msixbundle
+*.appxsym
+
+# Android
+*.apk
+*.aab
+
+# iOS / MacCatalyst
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Certificados y claves de firma (seguridad)
+*.pfx
+*.cer
+*.keystore
+*.jks
+*.mobileprovision
+
+# Archivos generados por el sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

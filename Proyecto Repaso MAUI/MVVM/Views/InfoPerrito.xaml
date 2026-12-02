@@ -1,14 +1,37 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:Proyecto_Repaso_MAUI.Converters"
              x:Class="Proyecto_Repaso_MAUI.MVVM.Views.InfoPerrito"
-             Title="View2">
+             Title="Detalle Perrito">
+    <ContentPage.Resources>
+        <conv:StringConverter x:Key="stringConverter"/>
+        <conv:BoolToColor x:Key="colorConverter"/>
+        <conv:InverseBoolConverter x:Key="inverseBoolConverter"/>
+    </ContentPage.Resources>
+    
     <VerticalStackLayout>
-        <Image Source="{Binding PerritoSeleccionado.Imagen}"
-               Scale="0.5"/>
+        <Border HeightRequest="500"
+                WidthRequest="1000"
+                Margin="0,0,0,20">
+            <Image Source="{Binding PerritoSeleccionado.Imagen}"
+                   Aspect="AspectFill"/>
+        </Border>
+
         <Label Text="{Binding PerritoSeleccionado.Nombre}"
                VerticalOptions="Center" 
-               HorizontalOptions="Center"/>
-        <Label Text="{Binding PerritoSeleccionado.Adoptado, StringFormat='Adoptado: {0}'}"/>
+               HorizontalOptions="Center"
+               FontAttributes="Bold"
+               FontSize="30"
+               Margin="20"/>
+        <Label Text="{Binding PerritoSeleccionado.Adoptado, Converter={StaticResource stringConverter}}"
+               HorizontalOptions="Center"
+               TextColor="{Binding PerritoSeleccionado.Adoptado, Converter={StaticResource colorConverter}}"
+               FontAttributes="Bold"
+               FontSize="35"/>
+        <Button Text="Adoptar"
+                Margin="20"
+                IsEnabled="{Binding PerritoSeleccionado.Adoptado, Converter={StaticResource inverseBoolConverter}}"
+                Command="{Binding AdoptarCommand}"/>
     </VerticalStackLayout>
 </ContentPage>
